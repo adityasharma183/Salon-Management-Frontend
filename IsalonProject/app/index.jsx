@@ -1,23 +1,29 @@
+
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import LoginScreen from "./LoginScreen";
 import Register from './Register';
 
 const Index = () => {
   
   return (
+    <View
+      style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        backgroundColor:"#DCDCDC"
+      }}
+    >
+    
+    <LoginScreen></LoginScreen>,
+    
     <Register />
+    </View>
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1, 
-    justifyContent: 'center', 
-    alignItems: 'center',
-    padding: 20,
-  },
-  
-});
+
 
 export default Index; 
+
 
