@@ -1,5 +1,5 @@
 import { Text, View } from "react-native";
-
+import LoginScreen from "./LoginScreen";
 export default function Index() {
   return (
     <View
@@ -7,9 +7,13 @@ export default function Index() {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
+        backgroundColor:"#DCDCDC"
       }}
     >
-      <Text>Edit app/index.tsx to edit this screen.</Text>
+      <LoginScreen></LoginScreen>
+      
     </View>
+    
+    
   );
 }
