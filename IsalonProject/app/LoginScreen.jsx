@@ -326,21 +326,8 @@ const LoginScreen = () => {
                 />
               </Link>
             </View>
-
-            {/* Superadmin Info with Icon */}
-            <View style={styles.adminContainer}>
-              <Icon 
-                name="info-circle" 
-                size={responsiveFontSize(16)} 
-                color="#555" 
-                style={styles.adminIcon} 
-              />
-              <Text style={[styles.adminText]}>
-                <Text style={styles.boldText}>Superadmin:</Text> demo@gmail.com / demo@123
-              </Text>
-            </View>
-          </View>
         </View>
+      </View>
 
         {/* Footer with Icon */}
         <View style={styles.footer}>
@@ -365,7 +352,7 @@ const styles = StyleSheet.create({
     minHeight: Dimensions.get('window').height,
   },
   safeArea: {
-    flex: 1,
+    paddingBottom:20,
     backgroundColor: '#ffffff',
     borderRadius: 15,
     shadowColor: '#000',
