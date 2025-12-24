@@ -1,7 +1,6 @@
-
+import { View, Text, StyleSheet } from 'react-native';
 import React from 'react';
 import LoginScreen from "./LoginScreen";
-import Register from './Register';
 
 const Index = () => {
   
@@ -15,15 +14,14 @@ const Index = () => {
       }}
     >
     
-    <LoginScreen></LoginScreen>,
+    <LoginScreen></LoginScreen>
     
-    <Register />
     </View>
   );
 };
 
 
 
-export default Index; 
+export default Index;
 
 

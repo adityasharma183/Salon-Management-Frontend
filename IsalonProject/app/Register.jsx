@@ -13,9 +13,11 @@ import {
   View
 } from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
+import { useRouter } from 'expo-router';
 
 const Register = ({ onRegister }) => {
   const { width, height } = useWindowDimensions();
+  const router = useRouter();
   
   const [role, setRole] = useState('hairstylist');
   
@@ -170,9 +172,7 @@ const Register = ({ onRegister }) => {
   };
 
   const handleBackToLogin = () => {
-    // This function now does nothing on its own
-    // The parent component should handle navigation
-    // We'll keep the button but it won't navigate automatically
+    router.back();
   };
 
   const roleOptions = [

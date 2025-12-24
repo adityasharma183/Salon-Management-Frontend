@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
-  StyleSheet,
-  Text,
   View,
+  Text,
   TextInput,
+  Button,
+  StyleSheet,
   TouchableOpacity,
   ScrollView,
   StatusBar,
@@ -13,6 +14,7 @@ import {
   Dimensions,
   useWindowDimensions
 } from 'react-native';
+import { Link } from 'expo-router';
 import Icon from 'react-native-vector-icons/FontAwesome';
 
 const LoginScreen = () => {
@@ -108,10 +110,6 @@ const LoginScreen = () => {
     } else {
       Alert.alert('Validation Error', 'Please fix the errors in the form');
     }
-  };
-
-  const handleRegister = () => {
-    console.log('Navigate to register');
   };
 
   const togglePasswordVisibility = () => {
@@ -316,7 +314,7 @@ const LoginScreen = () => {
               <Text style={[styles.registerText, dynamicStyles.registerText]}>
                 Don't have an account?
               </Text>
-              <TouchableOpacity onPress={handleRegister} style={styles.registerLinkContainer}>
+              <Link href="/Register" style={styles.registerLinkContainer}>
                 <Text style={[styles.registerLink, dynamicStyles.registerLink]}>
                   Register Now
                 </Text>
@@ -326,7 +324,7 @@ const LoginScreen = () => {
                   color="#000" 
                   style={styles.registerIcon} 
                 />
-              </TouchableOpacity>
+              </Link>
             </View>
 
             {/* Superadmin Info with Icon */}
