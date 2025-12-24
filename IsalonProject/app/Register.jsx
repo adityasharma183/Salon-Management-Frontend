@@ -172,7 +172,7 @@ const Register = ({ onRegister }) => {
   };
 
   const handleBackToLogin = () => {
-    router.back();
+    router.back("/LoginScreen");
   };
 
   const roleOptions = [

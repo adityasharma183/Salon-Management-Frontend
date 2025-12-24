@@ -16,8 +16,14 @@ import {
 } from 'react-native';
 import { Link } from 'expo-router';
 import Icon from 'react-native-vector-icons/FontAwesome';
+import { useRouter } from 'expo-router';
 
 const LoginScreen = () => {
+
+  const router = useRouter();
+  const OnContinue = ()=>{
+    router.navigate("/Register")
+  }
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({
@@ -302,8 +308,8 @@ const LoginScreen = () => {
                 </Text>
                 <Icon 
                   name="arrow-right" 
-                  size={responsiveFontSize(18)} 
-                  color="#fff" 
+                  size={responsiveFontSize(12)} 
+                  color="#000" 
                   style={styles.buttonIcon} 
                 />
               </View>
@@ -314,7 +320,7 @@ const LoginScreen = () => {
               <Text style={[styles.registerText, dynamicStyles.registerText]}>
                 Don't have an account?
               </Text>
-              <Link href="/Register" style={styles.registerLinkContainer}>
+              {/* <Link href="/Register" style={styles.registerLinkContainer}>
                 <Text style={[styles.registerLink, dynamicStyles.registerLink]}>
                   Register Now
                 </Text>
@@ -324,7 +330,13 @@ const LoginScreen = () => {
                   color="#000" 
                   style={styles.registerIcon} 
                 />
-              </Link>
+              </Link> */}
+
+              <Text title={'Register Now'} onPress={OnContinue}>
+                <Text style={[styles.registerLink, dynamicStyles.registerLink]}>
+                  Register Now
+                </Text>
+              </Text>
             </View>
         </View>
       </View>
@@ -423,7 +435,7 @@ const styles = StyleSheet.create({
   },
   
   loginButton: {
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
     borderRadius: 8,
     marginTop:10,
     shadowColor: '#000',
@@ -442,7 +454,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   loginButtonText: {
-    color: '#ffffff',
+    color: '#000000',
     fontWeight: '600',
     letterSpacing: 0.5,
   },
