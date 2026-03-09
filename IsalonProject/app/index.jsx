@@ -1,6 +1,6 @@
-import { View, Text, StyleSheet } from 'react-native';
 import React from 'react';
-import LoginScreen from "./LoginScreen";
+import { View } from 'react-native';
+import LoginScreen from "./Login_Registration/LoginScreen";
 
 const Index = () => {
   
@@ -20,8 +20,5 @@ const Index = () => {
   );
 };
 
-
-
 export default Index;
-
 
