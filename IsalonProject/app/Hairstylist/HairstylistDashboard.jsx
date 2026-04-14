@@ -17,6 +17,7 @@ import Support from './Support';
 import LoginScreen from '../Login_Registration/LoginScreen';
 import ProfileSettings from './ProfileSettings';
 import { useRouter } from 'expo-router'; // Change from React Navigation to Expo Router
+import { useAuth } from '../../context/AuthContext'
 
 const HairstylistDashboard = () => {
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -24,6 +25,7 @@ const HairstylistDashboard = () => {
   const isMobile = width < 768;
   const isTablet = width >= 768 && width < 1024;
   const isLargeScreen = width >= 1024;
+  const { logout } = useAuth();
   
   // Use Expo Router instead of React Navigation
   const router = useRouter();
@@ -91,21 +93,21 @@ const HairstylistDashboard = () => {
     setSidebarVisible(!sidebarVisible);
   };
 
-  const handleLogout = () => {
-  // Show a simple confirm instead of Alert.alert
-  const userConfirmed = window.confirm('Are you sure you want to logout?');
-  
-  if (userConfirmed) {
-    // Direct navigation without Alert
-    router.replace('/Login_Registration/LoginScreen');
+  const handleLogout = async () => {
+  try {
+    // 1. Clear state and AsyncStorage via the Context
+    await logout(); 
     
-    // Close sidebar on mobile after logout
-    if (isMobile) {
-      setSidebarVisible(false);
-    }
+    // 2. Navigation will be handled automatically by _layout.jsx, 
+    
+    router.replace('/Login_Registration/LoginScreen');
+  } catch (error) {
+    console.error("Logout failed", error);
   }
 };
 
+  
+  
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#F5F5F5" />

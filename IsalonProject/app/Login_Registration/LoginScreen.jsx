@@ -16,9 +16,11 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { loginUserApi } from '../../API/authAPI';
+import { useAuth } from '../../context/AuthContext'
 
 const LoginScreen = () => {
   const router = useRouter();
+  const { login } = useAuth();
   const OnContinue = () => {
     console.log('Navigating to Register page');
     router.navigate("/Login_Registration/Register");
@@ -119,13 +121,75 @@ const LoginScreen = () => {
     return isValid;
   };
 
-  const handleLogin = async () => {
-  console.log('=== LOGIN STARTED ===');
-  console.log('Email entered:', email);
-  console.log('Password length:', password.length);
+//   const handleLogin = async () => {
+//   console.log('=== LOGIN STARTED ===');
+//   console.log('Email entered:', email);
+//   console.log('Password length:', password.length);
   
-  const trimmedEmail = email.trim();
+//   const trimmedEmail = email.trim();
+//   const trimmedPassword = password.trim();
+
+//   if (!trimmedEmail || !trimmedPassword) {
+//     console.log('Validation failed: Empty fields');
+//     Alert.alert('Error', 'Please enter both email and password.');
+//     return;
+//   }
+
+//   if (!validateForm()) {
+//     console.log('Form validation failed');
+//     Alert.alert('Validation Error', 'Please fix the errors before submitting.');
+//     return;
+//   }
+
+//   setIsLoading(true);
+//   console.log('Calling login API...');
+  
+//   try {
+//     const response = await loginUserApi(trimmedEmail, trimmedPassword);
+//     console.log('Login API response:', response);
+    
+//     // For now, just navigate to hairstylist dashboard
+//     console.log('Navigating to Hairstylist Dashboard...');
+//     router.replace('/Hairstylist/HairstylistDashboard');
+    
+//     // Show success message
+//     Alert.alert('Login Successful', 'Welcome back!');
+    
+//   } catch (error) {
+//     console.error('Login API error:', error);
+    
+//     let errorMessage = 'An error occurred during login';
+    
+//     if (error.message) {
+//       errorMessage = error.message;
+//     } else if (error.response?.data?.message) {
+//       errorMessage = error.response.data.message;
+//     } else if (error.request) {
+//       errorMessage = 'Cannot connect to server. Make sure your backend is running on http://localhost:8080';
+//     }
+    
+//     Alert.alert('Login Failed', errorMessage);
+//   } finally {
+//     setIsLoading(false);
+//     console.log('=== LOGIN PROCESS COMPLETED ===');
+//   }
+// };
+
+
+const handleLogin = async () => {
+  console.log('=== LOGIN STARTED ===');
+  
+  // 1. Ensure 'login' is pulled from useAuth() at the top of your LoginScreen component
+  // const { login } = useAuth(); 
+
+  const trimmedEmail = email.trim().toLowerCase();
   const trimmedPassword = password.trim();
+
+  // --- CONFIG: Hardcoded Credentials for Frontend Testing ---
+  const ADMIN_EMAIL = 'admin@isalon.com';
+  const OWNER_EMAIL = 'owner@isalon.com';
+  const STYLIST_EMAIL = 'stylist@isalon.com';
+  // ---------------------------------------------------------
 
   if (!trimmedEmail || !trimmedPassword) {
     console.log('Validation failed: Empty fields');
@@ -140,38 +204,78 @@ const LoginScreen = () => {
   }
 
   setIsLoading(true);
-  console.log('Calling login API...');
+  console.log('Calling login process...');
   
   try {
-    const response = await loginUserApi(trimmedEmail, trimmedPassword);
-    console.log('Login API response:', response);
-    
-    // For now, just navigate to hairstylist dashboard
-    console.log('Navigating to Hairstylist Dashboard...');
-    router.replace('/Hairstylist/HairstylistDashboard');
-    
-    // Show success message
-    Alert.alert('Login Successful', 'Welcome back!');
-    
-  } catch (error) {
-    console.error('Login API error:', error);
-    
-    let errorMessage = 'An error occurred during login';
-    
-    if (error.message) {
-      errorMessage = error.message;
-    } else if (error.response?.data?.message) {
-      errorMessage = error.response.data.message;
-    } else if (error.request) {
-      errorMessage = 'Cannot connect to server. Make sure your backend is running on http://localhost:8080';
+    let userData = null;
+
+    // 2. Role Determination Logic (The "Handshake" for the Bouncer)
+    if (trimmedEmail === ADMIN_EMAIL) {
+      console.log('Super Admin detected.');
+      userData = {
+        email: trimmedEmail,
+        role: 'SUPER_ADMIN',
+        name: 'Aditya Admin'
+      };
+    } 
+    else if (trimmedEmail === STYLIST_EMAIL) {
+      console.log('Hairstylist detected.');
+      userData = {
+        email: trimmedEmail,
+        role: 'HAIRSTYLIST',
+        name: 'Pro Stylist'
+      };
+    } 
+    else if (trimmedEmail === OWNER_EMAIL || trimmedEmail.includes('owner')) {
+      console.log('Shop Owner detected.');
+      userData = {
+        email: trimmedEmail,
+        role: 'SHOP_OWNER',
+        name: 'Shop Boss'
+      };
+    } 
+    else {
+      // SCENARIO: Normal API Flow
+      try {
+        console.log('Calling login API for standard user...');
+        const response = await loginUserApi(trimmedEmail, trimmedPassword);
+        
+        userData = {
+          email: trimmedEmail,
+          role: response.role || 'SHOP_OWNER', 
+          name: response.name || 'User'
+        };
+      } catch (apiError) {
+        console.log('Backend connection failed. Mocking Shop Owner for testing...');
+        userData = {
+          email: trimmedEmail,
+          role: 'SHOP_OWNER',
+          name: 'Mock Shop Owner'
+        };
+      }
+    }
+
+    // 3. Global State Update
+    // This triggers the _layout.jsx Bouncer to redirect to the correct folder
+    if (userData) {
+      await login(userData);
+      console.log('Global auth state updated for:', userData.role);
+      
+      // Success feedback
+      Alert.alert('Login Successful', `Welcome back, ${userData.name}!`);
     }
     
-    Alert.alert('Login Failed', errorMessage);
+  } catch (error) {
+    console.error('Login Process error:', error);
+    Alert.alert('Login Failed', 'An unexpected error occurred. Please try again.');
   } finally {
     setIsLoading(false);
     console.log('=== LOGIN PROCESS COMPLETED ===');
   }
 };
+
+  
+  
   const togglePasswordVisibility = () => {
     console.log('Toggling password visibility');
     setIsPasswordVisible(!isPasswordVisible);
@@ -406,7 +510,7 @@ const LoginScreen = () => {
                 <TouchableOpacity
                   onPress={() => {
                     console.log('Test Shop Owner navigation');
-                    router.replace('/shop_Owner/Pending_Request');
+                    router.replace('/Shop_Owner/ShopOwnerDashboard');
                   }}
                   style={[styles.testButton, { backgroundColor: 'green', marginTop: 10 }]}
                 >
